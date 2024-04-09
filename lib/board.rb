@@ -7,6 +7,9 @@ class Board
 
   def self.with_setup
     board = FEN.new("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1").to_board(check_moved: false)
+    board.place(Obstacle.new, "E5")
+    board.place(Obstacle.new, "B3")
+    board
   end
 
   def self.from_fen(fen)
