@@ -41,6 +41,7 @@ class Move
   def legal_target_positions
     positions = position_candidates
     positions -= target_positions_that_are_occupied_by_friend
+    positions -= target_positions_that_are_occupied_by_neutral
     positions -= target_positions_that_leave_check_for_own_king
     positions
   end
@@ -72,6 +73,7 @@ class Move
     legals = []
     positions.each do |target_position|
       break if occupied_by_friend?(target_position)
+      break if occupied_by_neutral?(target_position)
 
       legals << target_position
       break if occupied_by_enemy?(target_position)
@@ -88,15 +90,29 @@ class Move
     other_piece && other_piece.color == piece.color
   end
 
+  def occupied_by_neutral?(target_position)
+    other_piece = board.get(target_position).piece
+    other_piece&.neutral?
+  end
+
   def occupied_by_enemy?(target_position)
     return false if target_position.nil?
 
     other_piece = board.get(target_position).piece
-    other_piece && other_piece.color != piece.color
+
+    if other_piece&.neutral?
+      false
+    else
+      other_piece && other_piece.color != piece.color
+    end
   end
 
   def target_positions_that_are_occupied_by_friend
     position_candidates.compact.select { |target_position| occupied_by_friend?(target_position) }
+  end
+
+  def target_positions_that_are_occupied_by_neutral
+    position_candidates.compact.select { |target_position| occupied_by_neutral?(target_position) }
   end
 
   def target_positions_that_leave_check_for_own_king

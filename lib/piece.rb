@@ -49,6 +49,10 @@ class Piece
     color == :white
   end
 
+  def neutral?
+    false
+  end
+
   def moved?
     @moved == true
   end

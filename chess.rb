@@ -18,6 +18,7 @@ require_relative 'lib/piece/queen'
 require_relative 'lib/piece/knight'
 require_relative 'lib/piece/pawn'
 require_relative 'lib/piece/king'
+require_relative 'lib/piece/obstacle'
 
 require_relative 'lib/move/horizontal'
 require_relative 'lib/move/vertical'
