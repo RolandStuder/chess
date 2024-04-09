@@ -27,6 +27,7 @@ class Piece
            when King then "K"
            when Bishop then "B"
            when Pawn then "P"
+           when Obstacle then "X"
            end
     white? ? char.downcase : char
   end
