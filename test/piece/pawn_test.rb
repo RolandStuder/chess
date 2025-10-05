@@ -15,6 +15,17 @@ class Piece
     end
 
     def test_black_pawn_can_capture_down_diagonally
+      # Visual board:
+      #   A B C D E F G H
+      # 8 · · · · · · · ·
+      # 7 · · · · · · · ·
+      # 6 · · ♙ · · · · ·
+      # 5 · · · · · · · ·
+      # 4 · · · · · · · ·
+      # 3 · · · · · · · ·
+      # 2 · · · · · · · ·
+      # 1 · · · · · · · ·
+      #
       board = Board.from_fen("8/8/2p5/8/8/8/8/8 w - - 0 1")
       assert_equal false, board.legal_target_positions_for("C6").include?(Position.parse("D5"))
       board.place(Pawn.new(:white), "D5")
@@ -22,6 +33,17 @@ class Piece
     end
 
     def test_pawn_can_promote
+      # Visual board:
+      #   A B C D E F G H
+      # 8 · · · · · · · ·
+      # 7 · · · · · · ♟ ·
+      # 6 · ♖ · · · · · ·
+      # 5 · · · · · · · ·
+      # 4 · · · · · · · ·
+      # 3 · · · · · · · ·
+      # 2 · · · ♙ · · · ·
+      # 1 · · · · · · · ·
+      #
       board = Board.from_fen("8/6P1/1r6/8/8/8/3p4/8 w - - 0 1")
 
       current_move = Move.from_board(board, "B6", "B1")

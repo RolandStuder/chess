@@ -24,11 +24,33 @@ class Move
     end
 
     def test_en_passant_is_legal_target_position
+      # Visual board:
+      #   A B C D E F G H
+      # 8 ♖ ♘ ♗ ♕ ♔ ♗ ♘ ♖
+      # 7 ♙ ♙ ♙ ♙ ♙ ♙ · ♙
+      # 6 · · · · · · · ·
+      # 5 · · · · · · · ·
+      # 4 · · · · · ♟ ♙ ♟
+      # 3 · · · · ♟ · · ·
+      # 2 ♟ ♟ ♟ ♟ · · ♟ ·
+      # 1 ♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜
+      #
       board = Board.from_fen("rnbqkbnr/pppppp1p/8/8/5PpP/4P3/PPPP2P1/RNBQKBNR b KQkq h3 0 4")
       assert_includes board.legal_target_positions_for("G4"), Position.parse("H3")
     end
 
     def test_en_passant_move_down_captures_passed_pawn
+      # Visual board:
+      #   A B C D E F G H
+      # 8 ♖ ♘ ♗ ♕ ♔ ♗ ♘ ♖
+      # 7 ♙ ♙ ♙ ♙ ♙ ♙ · ♙
+      # 6 · · · · · · · ·
+      # 5 · · · · · · · ·
+      # 4 · · · · · ♟ ♙ ♟
+      # 3 · · · · ♟ · · ·
+      # 2 ♟ ♟ ♟ ♟ · · ♟ ·
+      # 1 ♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜
+      #
       board = Board.from_fen("rnbqkbnr/pppppp1p/8/8/5PpP/4P3/PPPP2P1/RNBQKBNR b KQkq h3 0 4")
       assert_includes board.legal_target_positions_for("G4"), Position.parse("H3")
 
@@ -41,6 +63,17 @@ class Move
     end
 
     def test_en_passant_move_up
+      # Visual board:
+      #   A B C D E F G H
+      # 8 ♖ ♘ ♗ ♕ ♔ ♗ ♘ ♖
+      # 7 ♙ · · ♙ ♙ ♙ ♙ ♙
+      # 6 · · · · · · · ·
+      # 5 · · ♙ ♟ · · · ·
+      # 4 · ♙ ♟ · · · · ·
+      # 3 · · · · ♟ · · ·
+      # 2 ♟ ♟ · · · ♟ ♟ ♟
+      # 1 ♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜
+      #
       board = Board.from_fen("rnbqkbnr/p2ppppp/8/2pP4/1pP5/4P3/PP3PPP/RNBQKBNR w KQkq c6 0 5")
       assert_includes board.legal_target_positions_for("D5"), Position.parse("C6")
     end

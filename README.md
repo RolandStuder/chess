@@ -16,6 +16,13 @@ You can also start a game from a FEN notation like:
 
 `ruby main.rb "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2"`
 
+## Visual Board Comments
+```bash
+rake add_board_visuals
+```
+
+This will scan all Ruby files in the `test/` directory and add clean, ASCII visual representations above any `Board.from_fen()` calls that don't already have them.
+
 ## "Why did I do this project, when you already got a job as a web dev?"
 
 I had skipped chess back in the day, feeling a bit overconfident in my abilities and I was super eager to jump to Rails.
